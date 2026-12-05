@@ -1,7 +1,7 @@
 // Crea l'ordine calcolando prezzi, sconti, spedizione e IVA SUL SERVER (mai fidarsi del browser).
 // Variabili segrete (supabase secrets set): STRIPE_SECRET_KEY, SITE_URL, RESEND_API_KEY (opz.), FROM_EMAIL (opz.)
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
-import { sendMail } from "../_shared/mail.ts";
+import { sendMail } from "./mail.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Content-Type": "application/json" };
 const r2 = (n: number) => Math.round(n * 100) / 100;
 

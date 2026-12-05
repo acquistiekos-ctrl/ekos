@@ -1,7 +1,7 @@
 // Webhook Stripe: segna l'ordine pagato, (le giacenze si scalano col trigger del database) invia le email.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET. Deploy con --no-verify-jwt.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
-import { sendMail } from "../_shared/mail.ts";
+import { sendMail } from "./mail.ts";
 
 async function verify(body: string, header: string, secret: string) {
   const t = /t=(\d+)/.exec(header)?.[1], sig = /v1=([a-f0-9]+)/.exec(header)?.[1];
