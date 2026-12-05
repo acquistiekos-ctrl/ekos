@@ -51,11 +51,11 @@ create table orders (
   shipping numeric(10,2), vat numeric(10,2), total numeric(10,2),
   discount_code text, note text, created_at timestamptz default now());
 
-create or replace function is_admin() returns boolean language sql security definer stable as
+create or replace function is_admin() returns boolean language sql security definer stable set search_path = public as
 $$ select coalesce((select is_admin from profiles where id=auth.uid()),false) $$;
 
-create or replace function handle_new_user() returns trigger language plpgsql security definer as
-$$ begin insert into profiles(id) values(new.id) on conflict do nothing; return new; end $$;
+create or replace function handle_new_user() returns trigger language plpgsql security definer set search_path = public as
+$$ begin insert into public.profiles(id) values(new.id) on conflict do nothing; return new; end $$;
 create trigger on_auth_user_created after insert on auth.users
  for each row execute procedure handle_new_user();
 
@@ -86,7 +86,7 @@ create policy "pub read files" on storage.objects for select using (bucket_id='s
 create policy "admin files" on storage.objects for all using (bucket_id='shop' and is_admin()) with check (bucket_id='shop' and is_admin());
 
 -- Quando un ordine passa a "pagato" (Stripe o bonifico confermato dall'admin) scala le giacenze.
-create or replace function on_order_paid() returns trigger language plpgsql security definer as
+create or replace function on_order_paid() returns trigger language plpgsql security definer set search_path = public as
 $$ declare i jsonb; begin
   if new.status='pagato' and old.status is distinct from 'pagato' then
     for i in select * from jsonb_array_elements(new.items) loop
@@ -94,3 +94,14 @@ $$ declare i jsonb; begin
     end loop;
   end if; return new; end $$;
 create trigger orders_paid after update on orders for each row execute procedure on_order_paid();
+
+-- Permessi di tabella (le regole RLS sopra decidono poi chi vede/modifica cosa)
+grant usage on schema public to anon, authenticated;
+grant select on categories, products, variants, settings to anon, authenticated;
+grant insert, update, delete on categories, products, variants, settings, discount_codes to authenticated;
+grant select on discount_codes to authenticated;
+grant select, insert, update, delete on profiles to authenticated;
+grant select, update on orders to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+revoke truncate, references, trigger on all tables in schema public from anon, authenticated;
