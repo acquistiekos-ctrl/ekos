@@ -2,7 +2,7 @@
 const C=window.EKOS_SHOP,$=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>Number(n).toLocaleString('it-IT',{style:'currency',currency:'EUR'});
-const img=u=>!u?'':/^https?:/.test(u)?u:'/'+u.replace(/^\//,'');
+const img=u=>!u?'':/^https?:/.test(u)?u:(C.SITE||'https://ekoscoatings.it')+'/'+u.replace(/^\//,'');
 const sb=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
 let S={vat_rate:'22',shipping_flat:'9.99',free_shipping_over:''},cats=[];
 const cart={get(){try{return JSON.parse(localStorage.getItem('ekos_cart')||'[]')}catch(e){return[]}},

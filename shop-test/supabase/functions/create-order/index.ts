@@ -62,10 +62,10 @@ Deno.serve(async (req) => {
       await sendMail(S, o, true);
       return new Response(JSON.stringify({ order: o.number, bank: { iban: S.iban, holder: S.bank_holder, causale: `Ordine ${o.number}`, total } }), { headers: cors });
     }
-    const site = Deno.env.get("SITE_URL") || "https://ekoscoatings.it";
+    const site = Deno.env.get("SHOP_URL") || "https://shop.ekoscoatings.it";
     const p = new URLSearchParams({
       mode: "payment", customer_email: b.email, client_reference_id: o.id,
-      success_url: `${site}/shop-test/#/grazie/${o.number}`, cancel_url: `${site}/shop-test/#/carrello`,
+      success_url: `${site}/#/grazie/${o.number}`, cancel_url: `${site}/#/carrello`,
       "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "eur",
       "line_items[0][price_data][unit_amount]": String(Math.round(total * 100)),
       "line_items[0][price_data][product_data][name]": `Ordine EKOS Coatings n. ${o.number} (IVA inclusa)`,
