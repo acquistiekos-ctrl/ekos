@@ -1,6 +1,6 @@
 /* EKOS Coatings – consenso cookie + Google Tag Manager (caricato solo dopo il consenso) */
 (function(){
-var GTM='GTM-K9K9DKCD',KEY='ekos_cookie_consent_v1';
+var GTM='GTM-KP7XB6KV',KEY='ekos_cookie_consent_v1';
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
