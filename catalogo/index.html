@@ -508,7 +508,9 @@ function paginate(done){
   function limit(E){return E.getBoundingClientRect().bottom-76;}
   function bottomOf(E){var m=0;[].slice.call(E.children).forEach(function(c){if(c.classList.contains('folio'))return;var b=c.getBoundingClientRect().bottom;if(b>m)m=b;});return m;}
   function kids(E){return [].slice.call(E.children).filter(function(c){return !c.classList.contains('folio')&&!c.classList.contains('hd');});}
+  var depth=0;
   function process(E,first){
+    if(++depth>80){out.push(E);return;}
     var carry=[],guard=0;
     while(guard++<200){
       var ks=kids(E); if(!ks.length)break;
