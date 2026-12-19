@@ -1,4 +1,70 @@
-<!doctype html><html lang="it"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="it"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}:root{--line:#cfccc4}
+#hd{position:relative;flex:none;margin-inline:-16px}
+/* barra principale identica alla home */
+:root{--hw:104px;--acc:#788675}
+#hd{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+#hd.sc{box-shadow:0 10px 40px rgba(20,22,24,.10)}
+#hd .bar{max-width:1560px;margin:auto;padding:0 48px;height:var(--hw);display:flex;align-items:center;justify-content:space-between;gap:40px;transition:height .3s}
+#hd.sc .bar{height:62px}
+#hd .bar>a img{height:54px;width:auto;transition:height .3s}
+#hd.sc .bar>a img{height:42px}
+#hd nav{display:flex;align-items:center;gap:44px;height:100%}
+#hd .burger{display:none;background:none;border:1px solid var(--ink);height:42px;padding:0 20px;font:600 10.5px Montserrat,Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+@media(max-width:1000px){#hd .bar{padding:0 20px;flex-wrap:wrap;height:auto;min-height:68px;gap:0;padding-block:8px}
+#hd.sc .bar{height:auto}
+#hd .bar>a img,#hd.sc .bar>a img{height:44px}
+#hd .burger{display:block}
+#hd nav{display:none;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0;height:auto;padding:8px 0 16px}
+#hd.open nav{display:flex}
+}
+#hd nav{gap:clamp(14px,1.7vw,34px)}
+#hd nav>a{font-size:10.5px;letter-spacing:.16em;white-space:nowrap}
+#hd nav>a.shop{border:1px solid var(--ink);padding:0 16px;height:38px;transition:background .3s,color .3s}
+#hd nav>a.shop:after{display:none}
+#hd nav>a.shop:hover{background:var(--ink);color:var(--paper)}
+#hd .bar{gap:24px}
+#hd .bar>a img{flex:none}
+@media(max-width:1250px){#hd nav>a{font-size:9.5px;letter-spacing:.1em}
+#hd .bar{padding:0 28px}
+}
+@media(max-width:1000px){#hd nav>a{font-size:11px;letter-spacing:.2em;height:auto}
+#hd nav>a.shop{height:auto;border:0;border-top:1px solid var(--line);padding:16px 0}
+}
+#hd .bar{height:auto;min-height:var(--hw);padding-block:10px}
+#hd.sc .bar{height:auto;min-height:74px}
+#hd nav{height:auto;flex-wrap:wrap;justify-content:flex-end;gap:2px clamp(14px,1.6vw,30px);max-width:980px}
+#hd nav .br{flex-basis:100%;height:0}
+#hd nav>a{height:38px;padding:0}
+#hd nav>a:after{bottom:6px}
+#hd nav>a.shop{height:34px;padding:0 18px;border:0;background:var(--ink);color:var(--paper);border-radius:3px}
+#hd nav>a.shop:hover{background:var(--acc);color:#fff}
+@media(max-width:1000px){#hd nav{max-width:none;flex-wrap:nowrap}
+#hd nav .br{display:none}
+#hd nav>a{height:auto;padding:15px 0;border:0}
+#hd nav>a.shop{height:auto;padding:14px 18px;margin-top:8px;text-align:center;justify-content:center}
+#hd .bar{min-height:68px}
+}
+#hd .bar{gap:clamp(20px,2.4vw,44px)}
+#hd .bar>a img{height:84px}
+#hd.sc .bar>a img{height:62px}
+#hd.sc .bar{min-height:84px}
+#hd nav{flex:1;max-width:none;justify-content:center;align-items:center;text-align:center;gap:2px clamp(12px,1.25vw,24px)}
+#hd nav>a{white-space:nowrap;letter-spacing:.17em;font-size:10.5px;justify-content:center}
+#hd nav .br{flex-basis:100%;height:0;order:0}
+@media(max-width:1000px){#hd .bar>a img,#hd.sc .bar>a img{height:56px}
+#hd nav{flex:none;justify-content:flex-start;text-align:left}
+#hd nav>a{letter-spacing:.2em;font-size:11px;justify-content:flex-start}
+}
+#hd{background:rgba(247,246,242,.58);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:0;z-index:50}
+#hd nav>a{font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);background:none;border:0;padding:0;height:100%;display:flex;align-items:center;cursor:pointer;position:relative;text-decoration:none}
+#hd nav>a:after{content:"";position:absolute;left:0;right:100%;bottom:22px;height:1px;background:var(--ink);transition:right .35s}
+#hd nav>a:hover:after{right:0}
+#hd nav>a.shop:after{display:none}
+@media(max-width:1250px){#hd nav>a{font-size:9.5px;letter-spacing:.1em}}
+@media(min-width:1001px){#hd nav>a{font-size:10.5px;letter-spacing:.17em;height:38px;padding:0;white-space:nowrap;justify-content:center}#hd nav>a:after{bottom:6px}#hd nav>a.shop{height:34px;padding:0 18px;background:var(--ink);color:var(--paper);border-radius:3px}}
+@media(max-width:1000px){#hd nav>a{font-size:11px;letter-spacing:.2em;height:auto;padding:16px 0;border-top:1px solid var(--line);width:100%;justify-content:space-between}#hd nav>a:after{display:none}#hd nav>a.shop{padding:14px 18px;margin-top:8px;justify-content:center}}
+
+</style>
 <title>Catalogo EKOS Coatings | Microcementi e resine</title>
 <meta name="description" content="Sfoglia il catalogo EKOS Coatings: microcementi, malte decorative, resine, pitture e impermeabilizzanti con schede tecniche dei prodotti.">
 <link rel="canonical" href="https://ekoscoatings.it/catalogo/">
@@ -326,7 +392,11 @@ body{background:var(--stage);color:var(--ui-fg);font-family:var(--f);margin:0;ov
 }
 </style>
 
-<div id="app">
+<div id="app"><header id="hd"><div class="bar">
+<a href="/" aria-label="EKOS Coatings, torna alla home"><img src="/img/logo.png" alt="EKOS Coatings" width="614" height="388"></a>
+<button class="burger" aria-label="Apri il menu" aria-expanded="false" onclick="var h=document.getElementById('hd');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span>Menu</span></button>
+<nav id="nv"><a href="/categoria/microcementi/">Microcemento</a><a href="/categoria/malte-decorative/">Malte decorative</a><a href="/categoria/pitture/">Pitture</a><a href="/categoria/resine/">Resine</a><a href="/categoria/impermeabilizzanti/">Impermeabilizzanti</a><a href="/categoria/preparazione-e-trattamento-supporti/">Preparazione e trattamento supporti</a><a href="/categoria/complementari/">Complementari</a><a href="https://stone.ekoscoatings.it/" rel="noopener">Rivestimenti</a><a href="/#/applicazioni">Applicazioni</a><a href="/#/progetti">Progetti</a><a href="/#/azienda">Azienda</a><a href="/#/area-tecnica">Area tecnica</a><a href="/#/catalogo">Catalogo</a><a href="/#/contatti">Contatti</a><a class="shop dist" href="/diventa-distributore/">Diventa distributore</a><a class="shop" href="https://www.ebay.it/str/ekoscoatings" target="_blank" rel="noopener">Shop</a></nav>
+</header>
   <div id="stage"><div id="fit"><div id="scaler"><div id="book"></div><div id="single"></div></div></div></div>
   <div id="bar">
     <button id="prev" type="button" aria-label="Pagina precedente">&larr; Indietro</button>
