@@ -112,3 +112,4 @@ h3{font-size:16px;font-weight:600;line-height:1.4}
 @media(max-width:480px){h1{font-size:clamp(25px,7vw,34px);letter-spacing:.03em}}
 
 .ptl{display:inline-flex;padding:16px 24px;background:#efede8;margin:0 0 26px}.ptl.dk{background:#3a3e43}.ptl.nb{padding:0;overflow:hidden}.ptl .lgmid{height:60px;width:auto;max-width:260px;object-fit:contain}.ptl .lgmid{flex:none}.ptl.nb .lgmid{height:84px;width:auto;max-width:none}
+.ptl.tr{background:none;padding:0}.ptl.tr .lgmid{height:64px;max-width:300px}.related .plg{display:flex;align-items:center;height:56px;margin:0 0 18px}.related .plg img{height:auto;max-height:56px;width:auto;max-width:190px;object-fit:contain}
