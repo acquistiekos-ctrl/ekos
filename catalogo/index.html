@@ -87,7 +87,7 @@ html,body{height:100%}
 body{background:var(--stage);color:var(--ui-fg);font-family:var(--f);margin:0;overflow:hidden}
 *{box-sizing:border-box}
 #app{height:100%;display:flex;flex-direction:column;padding-inline:16px}
-#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#stage{flex:1;min-height:0;padding:14px 0 6px;display:flex;align-items:center;justify-content:center;position:relative}
 #fit{position:relative}
 #scaler{position:absolute;left:0;top:0;transform-origin:0 0}
 #book{position:relative;width:1588px;height:1122px;perspective:3200px;transition:transform .7s cubic-bezier(.5,.1,.2,1)}
@@ -652,7 +652,7 @@ var flipped=0, cur=0, mode='';
 
 function layout(){
   var narrow=window.innerWidth<900;
-  var st=document.getElementById('stage'), aw=st.clientWidth, ah=st.clientHeight, s;
+  var st=document.getElementById('stage'), aw=st.clientWidth, ah=st.clientHeight-20, s;
   if(narrow){
     mode='single'; book.style.display='none'; single.style.display='block';
     s=Math.min(aw/794,ah/1122); fit.style.width=794*s+'px'; fit.style.height=1122*s+'px';
@@ -711,7 +711,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&(e.target.clo
 var tx=null;
 document.getElementById('stage').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
 document.getElementById('stage').addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40)go(d<0?1:-1);});
-window.addEventListener('resize',layout);
+window.addEventListener('resize',layout);window.addEventListener('load',layout);if(window.ResizeObserver){new ResizeObserver(function(){layout()}).observe(document.getElementById('stage'));}
 layout();
 }
 
